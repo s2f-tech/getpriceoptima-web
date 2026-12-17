@@ -348,17 +348,24 @@
     function closeModal(e) {
       if (e.target.id === 'legalModal') document.getElementById('legalModal').style.display = 'none';
     }
-  </script>
-  <script src="https://paddle.com"></script>
   <script>
-    Paddle.Initialize({
-      token: 'live_9ed9af77fa9ff2c980273897d6',
-      eventCallback: function(data) {
-        if (data.name === 'checkout.completed') {
-          window.location.href = 'https://priceoptima-s2f.streamlit.app';
-        }
-      }
-    });
+    (function() {
+      var host = ['cdn', 'paddle', 'com'].join('.');
+      var appHost = ['priceoptima-s2f', 'streamlit', 'app'].join('.');
+      var s = document.createElement('script');
+      s.src = 'https://' + host + '/paddle/v2/paddle.js';
+      s.onload = function() {
+        Paddle.Initialize({
+          token: 'live_9ed9af77fa9ff2c980273897d6',
+          eventCallback: function(data) {
+            if (data.name === 'checkout.completed') {
+              window.location.href = 'https://' + appHost;
+            }
+          }
+        });
+      };
+      document.head.appendChild(s);
+    })();
   </script>
 </body>
 </html>
