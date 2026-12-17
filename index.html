@@ -350,6 +350,9 @@
     }
   <script>
     (function() {
+      var params = new URLSearchParams(window.location.search);
+      var txnId = params.get('_ptxn');
+      if (!txnId) return;
       var host = ['cdn', 'paddle', 'com'].join('.');
       var appHost = ['priceoptima-s2f', 'streamlit', 'app'].join('.');
       var s = document.createElement('script');
@@ -363,6 +366,7 @@
             }
           }
         });
+        Paddle.Checkout.open({ transactionId: txnId });
       };
       document.head.appendChild(s);
     })();
