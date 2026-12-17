@@ -351,3 +351,14 @@
   </script>
 </body>
 </html>
+<script src="https://paddle.com"></script>
+<script>
+  Paddle.Initialize({
+    token: 'live_9ed9aff77fa9ff2c980273897db',
+    eventCallback: function(data) {
+      if (data.name === 'checkout.completed') {
+        window.location.href = 'https://streamlit.app';
+      }
+    }
+  });
+</script>
