@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PriceOptima — Secure Checkout</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #060D1A;
+      color: #F8FAFC;
+      font-family: Inter, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.08em; }
+    .sub { color: #D4AF37; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; margin-top: 4px; }
+    .msg { color: #94A3B8; font-size: 14px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="brand">PRICEOPTIMA</div>
+  <div class="sub">BY S2F GROUP • SECURE PAYMENT TERMINAL</div>
+  <div class="msg" id="status-msg">Initializing encrypted Paddle payment session...</div>
+
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var txnId = params.get('_ptxn');
+      if (!txnId) {
+        document.getElementById('status-msg').innerText = 'No active transaction ID found.';
+        return;
+      }
+      var host = ['cdn', 'paddle', 'com'].join('.');
+      var appHost = ['priceoptima-s2f', 'streamlit', 'app'].join('.');
+      var s = document.createElement('script');
+      s.src = 'https://' + host + '/paddle/v2/paddle.js';
+      s.onload = function() {
+        Paddle.Initialize({
+          token: 'live_9ed9af77fa9ff2c980273897d6',
+          eventCallback: function(data) {
+            if (data.name === 'checkout.completed') {
+              window.location.href = 'https://' + appHost;
+            }
+          }
+        });
+        Paddle.Checkout.open({
+          transactionId: txnId,
+          settings: {
+            displayMode: 'overlay',
+            theme: 'dark',
+            locale: 'en'
+          }
+        });
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
