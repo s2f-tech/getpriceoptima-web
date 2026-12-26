@@ -32,9 +32,12 @@
   ></iframe>
   <script>
     var domaineLogo = "https://" + "getpriceoptima" + ".com/logo_priceoptima.png";
-    var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/?embed=true";
+    var extraParams = window.location.search || "";
+    if (!extraParams && window.location.hash && window.location.hash.length > 1) {
+      extraParams = "?" + window.location.hash.substring(1);
+    }
+    var sep = extraParams ? (extraParams + "&") : "?";
+    var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/" + sep + "embed=true";
     document.getElementById("po-favicon").href = domaineLogo;
     document.getElementById("po-terminal-frame").src = urlApp;
   </script>
-</body>
-</html>
