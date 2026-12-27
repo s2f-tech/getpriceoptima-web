@@ -4,7 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PriceOptima | By S2F Group — Econometric Pricing Terminal</title>
-  <link id="po-favicon" rel="icon" type="image/png" href="" />
+  <meta name="description" content="PriceOptima by S2F Group is an institutional econometric pricing intelligence platform that computes SKU-level price elasticity (Ep), simulates profit curves, and pinpoints optimal prices (P*)." />
+  <meta name="keywords" content="PriceOptima, S2F Group, price elasticity, dynamic pricing software, econometric pricing, margin optimization, SaaS pricing intelligence" />
+  <meta name="author" content="S2F Group" />
+  <meta name="theme-color" content="#060D1A" />
+  <link rel="canonical" href="https://getpriceoptima.com" />
+
+  <!-- Open Graph & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PriceOptima by S2F Group" />
+  <meta property="og:title" content="PriceOptima | By S2F Group — Econometric Pricing Terminal" />
+  <meta property="og:description" content="Scientific profit maximization without risky price experiments. Measure SKU elasticity and pinpoint optimal prices (P*)." />
+  <meta property="og:url" content="https://getpriceoptima.com" />
+  <meta property="og:image" content="https://getpriceoptima.com" />
+
+  <!-- PWA Native App Manifest & Icons -->
+  <link rel="manifest" href="/manifest.json" />
+  <link id="po-favicon" rel="icon" type="image/png" href="https://getpriceoptima.com" />
+  <link rel="apple-touch-icon" href="https://getpriceoptima.com" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PriceOptima",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, iOS, Android",
+    "creator": {
+      "@type": "Organization",
+      "name": "S2F Group",
+      "url": "https://getpriceoptima.com"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "500",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
   <style>
     html, body {
       margin: 0;
@@ -31,13 +70,25 @@
     allow="clipboard-read; clipboard-write"
   ></iframe>
   <script>
-    var domaineLogo = "https://" + "getpriceoptima" + ".com/logo_priceoptima.png";
     var extraParams = window.location.search || "";
     if (!extraParams && window.location.hash && window.location.hash.length > 1) {
       extraParams = "?" + window.location.hash.substring(1);
     }
     var sep = extraParams ? (extraParams + "&") : "?";
     var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/" + sep + "embed=true";
-    document.getElementById("po-favicon").href = domaineLogo;
     document.getElementById("po-terminal-frame").src = urlApp;
+
+    window.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "PO_TITLE" && event.data.title) {
+        document.title = event.data.title;
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
   </script>
+</body>
+</html>
