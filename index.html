@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PriceOptima | By S2F Group — Econometric Pricing Terminal</title>
   <meta name="description" content="PriceOptima by S2F Group is an institutional econometric pricing intelligence platform that computes SKU-level price elasticity (Ep), simulates profit curves, and pinpoints optimal prices (P*)." />
   <meta name="keywords" content="PriceOptima, S2F Group, price elasticity, dynamic pricing software, econometric pricing, margin optimization, SaaS pricing intelligence" />
   <meta name="author" content="S2F Group" />
   <meta name="theme-color" content="#060D1A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="canonical" href="https://getpriceoptima.com" />
 
   <!-- Open Graph & Social -->
@@ -20,8 +22,8 @@
 
   <!-- PWA Native App Manifest & Icons -->
   <link rel="manifest" href="/manifest.json" />
-  <link id="po-favicon" rel="icon" type="image/png" href="https://getpriceoptima.com" />
-  <link rel="apple-touch-icon" href="https://getpriceoptima.com" />
+  <link id="po-favicon" rel="icon" type="image/png" href="/logo_priceoptima.png" />
+  <link rel="apple-touch-icon" href="/logo_priceoptima.png" />
 
   <script type="application/ld+json">
   {
@@ -50,20 +52,47 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background-color: #060D1A;
+    }
+    #po-loader {
+      position: fixed;
+      inset: 0;
+      background-color: #060D1A;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .po-spinner {
+      width: 34px;
+      height: 34px;
+      border: 2.5px solid rgba(212, 175, 55, 0.22);
+      border-top-color: #D4AF37;
+      border-radius: 50%;
+      animation: poSpin 0.8s linear infinite;
+    }
+    @keyframes poSpin {
+      to { transform: rotate(360deg); }
     }
     iframe {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      height: 100dvh;
       border: none;
       background-color: #060D1A;
     }
   </style>
 </head>
 <body>
+  <div id="po-loader">
+    <div class="po-spinner"></div>
+  </div>
   <iframe
     id="po-terminal-frame"
     title="PriceOptima by S2F Group"
@@ -76,7 +105,21 @@
     }
     var sep = extraParams ? (extraParams + "&") : "?";
     var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/" + sep + "embed=true";
-    document.getElementById("po-terminal-frame").src = urlApp;
+    var fr = document.getElementById("po-terminal-frame");
+    var ld = document.getElementById("po-loader");
+
+    function hideLoader() {
+      if (ld && ld.style.display !== "none") {
+        ld.style.opacity = "0";
+        setTimeout(function () { ld.style.display = "none"; }, 360);
+      }
+    }
+
+    fr.onload = function () {
+      setTimeout(hideLoader, 250);
+    };
+    setTimeout(hideLoader, 2500);
+    fr.src = urlApp;
 
     window.addEventListener("message", function (event) {
       if (event.data && event.data.type === "PO_TITLE" && event.data.title) {
