@@ -18,7 +18,7 @@
   <meta property="og:title" content="PriceOptima | By S2F Group — Econometric Pricing Terminal" />
   <meta property="og:description" content="Scientific profit maximization without risky price experiments. Measure SKU elasticity and pinpoint optimal prices (P*)." />
   <meta property="og:url" content="https://getpriceoptima.com" />
-  <meta property="og:image" content="https://getpriceoptima.com" />
+  <meta property="og:image" content="https://getpriceoptima.com" /logo_priceoptima.png>
 
   <!-- PWA Native App Manifest & Icons -->
   <link rel="manifest" href="/manifest.json" />
@@ -102,6 +102,31 @@
     var extraParams = window.location.search || "";
     if (!extraParams && window.location.hash && window.location.hash.length > 1) {
       extraParams = "?" + window.location.hash.substring(1);
+    }
+    var urlParams = new URLSearchParams(extraParams);
+    var docKey = (urlParams.get("doc") || "").toLowerCase();
+    var tabKey = (urlParams.get("tab") || "").toLowerCase();
+    var initialTitles = {
+      "doc:about": "PriceOptima | By S2F Group — About S2F Group",
+      "doc:methodology": "PriceOptima | By S2F Group — Econometric Methodology",
+      "doc:guide": "PriceOptima | By S2F Group — Complete User Manual",
+      "doc:security": "PriceOptima | By S2F Group — Data Security & Architecture",
+      "doc:legal": "PriceOptima | By S2F Group — Legal Notice",
+      "doc:privacy": "PriceOptima | By S2F Group — Privacy Policy",
+      "doc:terms": "PriceOptima | By S2F Group — Terms of Service (TOS)",
+      "doc:refund": "PriceOptima | By S2F Group — No-Refund Policy",
+      "doc:contact": "PriceOptima | By S2F Group — Executive Desk & Contact",
+      "tab:engine": "PriceOptima | By S2F Group — Econometric Pricing Engine",
+      "tab:plans": "PriceOptima | By S2F Group — Institutional Plans & Licensing",
+      "tab:reviews": "PriceOptima | By S2F Group — Verified Client Reviews",
+      "tab:account": "PriceOptima | By S2F Group — Corporate Account",
+      "tab:admin": "PriceOptima | By S2F Group — S2F Control Tower",
+      "tab:auth": "PriceOptima | By S2F Group — Institutional Access Portal"
+    };
+    if (docKey && initialTitles["doc:" + docKey]) {
+      document.title = initialTitles["doc:" + docKey];
+    } else if (tabKey && initialTitles["tab:" + tabKey]) {
+      document.title = initialTitles["tab:" + tabKey];
     }
     var sep = extraParams ? (extraParams + "&") : "?";
     var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/" + sep + "embed=true";
