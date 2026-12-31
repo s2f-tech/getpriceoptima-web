@@ -149,8 +149,10 @@
     fr.src = urlApp;
 
     window.addEventListener("message", function (event) {
+      var expectedOrigin = ["https://", "priceoptima-s2f", ".streamlit.app"].join("");
+      if (event.origin !== expectedOrigin) return;
       if (event.data && event.data.type === "PO_TITLE" && event.data.title) {
-        document.title = event.data.title;
+        document.title = String(event.data.title);
       }
     });
 
