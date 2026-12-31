@@ -36,7 +36,6 @@
         return;
       }
       var host = ['cdn', 'paddle', 'com'].join('.');
-      var appHost = ['priceoptima-s2f', 'streamlit', 'app'].join('.');
       var s = document.createElement('script');
       s.src = 'https://' + host + '/paddle/v2/paddle.js';
       s.onload = function() {
@@ -44,7 +43,9 @@
           token: 'live_9ed9aff77fa9ff2c980273897db',
           eventCallback: function(data) {
             if (data.name === 'checkout.completed') {
-              window.location.href = 'https://' + appHost;
+              var finalTxn = (data.data && data.data.transaction_id) ? data.data.transaction_id : txnId;
+              document.getElementById('status-msg').innerText = 'Payment verified. Activating your institutional license...';
+              window.location.href = ['https://', 'getpriceoptima.com', '/?paddle_tx=', encodeURIComponent(finalTxn)].join('');
             }
           }
         });
