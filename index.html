@@ -140,7 +140,8 @@
     } else if (tabKey && initialTitles["tab:" + tabKey]) {
       document.title = initialTitles["tab:" + tabKey];
     }
-    var sep = extraParams ? (extraParams + "&") : "?";
+    var isMob = (window.innerWidth < 860) ? "1" : "0";
+    var sep = extraParams ? (extraParams + "&vw=" + isMob + "&") : ("?vw=" + isMob + "&");
     var urlApp = "https://" + "priceoptima-s2f" + ".streamlit.app/" + sep + "embed=true&embed_options=hide_footer";
     var fr = document.getElementById("po-terminal-frame");
     var ld = document.getElementById("po-loader");
