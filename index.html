@@ -179,21 +179,23 @@
       e.preventDefault();
       deferredPrompt = e;
     });
-    if (new URLSearchParams(window.location.search).get("install") === "1") {
-      window.history.replaceState({}, document.title, "/");
-      setTimeout(function () {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-        } else {
-          alert(
-            "PRICEOPTIMA // DESKTOP & MOBILE APPLICATION\n\n" +
-            "• Desktop (Chrome / Edge): Click the Install icon in the right side of your address bar.\n" +
-            "• iOS / iPadOS (Safari): Tap Share then 'Add to Home Screen'.\n" +
-            "• Android (Chrome): Tap Browser Menu then 'Install App'."
-          );
-        }
-      }, 600);
-    }
+    window.addEventListener("load", function () {
+      if (new URLSearchParams(window.location.search).get("install") === "1") {
+        window.history.replaceState({}, document.title, "/");
+        setTimeout(function () {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+          } else {
+            alert(
+              "PRICEOPTIMA // DESKTOP & MOBILE APPLICATION\n\n" +
+              "• Windows / Mac (Chrome or Edge): Click the Install icon in the right side of your address bar.\n" +
+              "• iOS / iPadOS (Safari): Tap Share then 'Add to Home Screen'.\n" +
+              "• Android (Chrome): Tap Browser Menu then 'Install App'."
+            );
+          }
+        }, 900);
+      }
+    });
   </script>
 </body>
 </html>
