@@ -173,5 +173,29 @@
       });
     }
   </script>
+  <script>
+    var deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    window.addEventListener("message", function (event) {
+      var expectedOrigin = ["https://", "priceoptima-s2f", ".streamlit.app"].join("");
+      if (event.origin !== expectedOrigin) return;
+      if (event.data && event.data.type === "PO_INSTALL_APP") {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+        } else {
+          alert(
+            "PRICEOPTIMA // DESKTOP & MOBILE APPLICATION\n\n" +
+            "• Desktop (Chrome / Edge): Click the Install icon in the right side of your address bar.\n" +
+            "• iOS / iPadOS (Safari): Tap Share then 'Add to Home Screen'.\n" +
+            "• Android (Chrome): Tap Browser Menu then 'Install App'."
+          );
+        }
+      }
+    });
+  </script>
 </body>
 </html>
