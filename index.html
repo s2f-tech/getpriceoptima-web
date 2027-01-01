@@ -179,13 +179,11 @@
       e.preventDefault();
       deferredPrompt = e;
     });
-    window.addEventListener("message", function (event) {
-      var expectedOrigin = ["https://", "priceoptima-s2f", ".streamlit.app"].join("");
-      if (event.origin !== expectedOrigin) return;
-      if (event.data && event.data.type === "PO_INSTALL_APP") {
+    if (new URLSearchParams(window.location.search).get("install") === "1") {
+      window.history.replaceState({}, document.title, "/");
+      setTimeout(function () {
         if (deferredPrompt) {
           deferredPrompt.prompt();
-          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
         } else {
           alert(
             "PRICEOPTIMA // DESKTOP & MOBILE APPLICATION\n\n" +
@@ -194,8 +192,8 @@
             "• Android (Chrome): Tap Browser Menu then 'Install App'."
           );
         }
-      }
-    });
+      }, 600);
+    }
   </script>
 </body>
 </html>
